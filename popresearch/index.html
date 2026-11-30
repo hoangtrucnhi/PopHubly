@@ -1614,6 +1614,49 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
             loadUserProfile(false);
         }
     });
+    // === TỰ ĐỘNG ĐỒNG BỘ KHI TẠO BIÊN BẢN POPMINUTES XONG ===
+    let autoSyncTimer = null;
+
+    async function checkForNewMeetingCredits() {
+        const email = document.getElementById('userEmail').value.trim().toLowerCase();
+        if (!email || document.hidden) return;
+        if (!POPRESEARCH_API_URL.includes('/exec') || POPRESEARCH_API_URL.includes('YOUR_POPRESEARCH')) return;
+
+        try {
+            const res = await fetch(`${POPRESEARCH_API_URL}?action=getProfile&email=${encodeURIComponent(email)}`);
+            const data = await res.json();
+            if (data.status !== 'success' || !data.quota) return;
+
+            const prevBonus = Number(currentQuotaState.dailyMeetingBonus || 0);
+            const prevCredits = Number(currentQuotaState.scriptCreditsAvailable || 0);
+            const newBonus = Number(data.quota.dailyMeetingBonus || 0);
+            const newCredits = Number(data.quota.scriptCreditsAvailable || 0);
+
+            // Phát hiện có lượt mới được cộng từ Worker PopMinutes
+            if (newBonus > prevBonus || newCredits > prevCredits) {
+                updateQuotaUI(data.quota, true);
+                showAlert(
+                    'success',
+                    `Biên bản PopMinutes vừa hoàn tất! Tài khoản đã được cộng +1 Quét nhanh, +1 Quét sâu và +1 Mở khóa (Hiện có ${newCredits} lượt mở khóa).`
+                );
+            } else {
+                updateQuotaUI(data.quota, false);
+            }
+        } catch (err) {
+            // Bỏ qua lỗi mạng tạm thời khi polling ngầm
+        }
+    }
+
+    // 1. Tự kiểm tra ngay khi người dùng quay lại tab PopResearch
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) checkForNewMeetingCredits();
+    });
+    window.addEventListener('focus', () => {
+        checkForNewMeetingCredits();
+    });
+
+    // 2. Kiểm tra ngầm mỗi 12 giây khi đang mở trang
+    autoSyncTimer = setInterval(checkForNewMeetingCredits, 12000);
 
     function showAlert(type, msg) {
         const box = document.getElementById('alertBox');

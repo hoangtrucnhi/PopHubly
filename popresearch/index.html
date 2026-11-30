@@ -1551,7 +1551,7 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
 
     // 1. Dán URL Web App PopResearch Backend của bạn vào đây
     const POPRESEARCH_API_URL = cleanMdUrl('https://script.google.com/macros/s/AKfycbw7qwDnQCKRCVPffwVCH9MfD_3qCJJc1eJykQh51qpTfomgoOlyGf23uTTU1cM2Mj2s/exec');
-    // 2. URL tạo tài khoản dùng thử PopMinutes
+    // 2. URL form đăng ký PopMinutes (newreg1.txt)
     const POPMINUTES_LEAD_URL = cleanMdUrl('https://script.google.com/macros/s/AKfycbxrYkvMg1JxGCzuPzdpUaBYIrqZu6DyX2Qh0IXV49OYhAaCb6NHBY9BZFmdBBxLe65i/exec');
 
     const VIETQR_CONFIG = {
@@ -1559,6 +1559,13 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
         ACCOUNT_NO: '0384744368',
         ACCOUNT_NAME: 'CONG TY TNHH POPHUBLY'
     };
+
+    const DEFAULT_OFFER_PLACEHOLDER = `Ví dụ:
+Gói Starter: 20k/user/tháng, tối thiểu 10 user, quản lý quy trình và công việc.
+Gói Business: 50k/user/tháng, tối thiểu 10 user, bao gồm Starter và quản trị tuyển dụng.
+Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn diện.`;
+
+    let lastLoadedEmail = '';
 
     let currentQuotaState = {
         isPopMinutesUser: false,
@@ -1582,7 +1589,6 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
     let qrPollTimer = null;
 
     window.addEventListener('DOMContentLoaded', () => {
-        // Tự động sửa các URL nếu trình soạn thảo chèn định dạng liên kết Markdown
         document.querySelectorAll('img[src], link[href], a[href], input[placeholder]').forEach(el => {
             if (el.hasAttribute('src')) el.setAttribute('src', cleanMdUrl(el.getAttribute('src')));
             if (el.hasAttribute('href')) el.setAttribute('href', cleanMdUrl(el.getAttribute('href')));
@@ -1593,9 +1599,18 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
         const refInput = document.getElementById('trialRef');
         if (refInput) refInput.value = ref;
 
+        const emailInput = document.getElementById('userEmail');
+        emailInput.addEventListener('blur', () => loadUserProfile(false));
+        emailInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                loadUserProfile(true);
+            }
+        });
+
         const savedEmail = localStorage.getItem('popresearch_email');
         if (savedEmail) {
-            document.getElementById('userEmail').value = savedEmail;
+            emailInput.value = savedEmail;
             loadUserProfile(false);
         }
     });
@@ -1722,24 +1737,50 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
 
     async function loadUserProfile(showFeedback = false) {
         const email = document.getElementById('userEmail').value.trim().toLowerCase();
+        const offerInput = document.getElementById('sellerOffer');
+
         if (!email) {
             if (showFeedback) showAlert('warn', 'Vui lòng nhập email công việc.');
             return;
         }
+
+        const isEmailChanged = (email !== lastLoadedEmail);
         localStorage.setItem('popresearch_email', email);
 
-        if (!POPRESEARCH_API_URL.includes('/exec') || POPRESEARCH_API_URL.includes('YOUR_POPRESEARCH')) return;
+        // Nếu đổi sang email khác: xóa ngay dữ liệu giải pháp & kết quả của tài khoản cũ trên giao diện
+        if (isEmailChanged) {
+            offerInput.value = '';
+            offerInput.placeholder = 'Đang tải dịch vụ & bảng giá đã lưu của tài khoản này...';
+            currentAnalysisTarget = { targetKey: '', targetUnlocked: false };
+            document.getElementById('resultSection').classList.add('hidden');
+            clearAlert();
+        }
+
+        if (!POPRESEARCH_API_URL.includes('/exec') || POPRESEARCH_API_URL.includes('YOUR_POPRESEARCH')) {
+            offerInput.placeholder = DEFAULT_OFFER_PLACEHOLDER;
+            return;
+        }
 
         try {
             const res = await fetch(`${POPRESEARCH_API_URL}?action=getProfile&email=${encodeURIComponent(email)}`);
             const data = await res.json();
+            offerInput.placeholder = DEFAULT_OFFER_PLACEHOLDER;
+
             if (data.status === 'success') {
+                lastLoadedEmail = email;
                 updateQuotaUI(data.quota, showFeedback);
-                const offerInput = document.getElementById('sellerOffer');
-                if (data.savedOffer && !offerInput.value.trim()) offerInput.value = data.savedOffer;
-                if (showFeedback) showAlert('success', 'Đã đồng bộ dữ liệu tài khoản.');
+
+                // Luôn nạp đúng savedOffer của email vừa chọn (nếu chưa từng lưu thì để trống)
+                if (isEmailChanged) {
+                    offerInput.value = data.savedOffer || '';
+                } else if (data.savedOffer && !offerInput.value.trim()) {
+                    offerInput.value = data.savedOffer;
+                }
+
+                if (showFeedback) showAlert('success', `Đã đồng bộ dữ liệu của ${email}.`);
             }
         } catch (err) {
+            offerInput.placeholder = DEFAULT_OFFER_PLACEHOLDER;
             if (showFeedback) showAlert('error', 'Không thể đồng bộ dữ liệu.');
         }
     }
@@ -1975,9 +2016,10 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
         const btn = document.getElementById('unlockSubmitBtn');
         const originalHTML = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = '<span class="btn-spinner"></span><span>Đang kiểm tra & khởi tạo...</span>';
+        btn.innerHTML = '<span class="btn-spinner"></span><span>Đang khởi tạo tài khoản PopMinutes...</span>';
 
         try {
+            // Gửi sang file đăng ký (newreg1.txt) với source = "POPRESEARCH"
             const leadRes = await fetch(POPMINUTES_LEAD_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1985,10 +2027,10 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
                     name,
                     email,
                     phone,
-                    note: note ? `[PopResearch] ${note}` : '[PopResearch] Đăng ký dùng thử 90 ngày',
+                    note,
                     ref,
                     consent: 'on',
-                    source: 'POPRESEARCH_UNLOCK'
+                    source: 'POPRESEARCH'
                 })
             });
 
@@ -2001,14 +2043,7 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
                 throw new Error(leadResult.message || 'Không thể xử lý đăng ký PopMinutes. Vui lòng kiểm tra lại.');
             }
 
-            const lowerLeadText = leadText.toLowerCase();
-            const isExistingAccount = Boolean(
-                leadResult.existing ||
-                leadResult.alreadyExists ||
-                lowerLeadText.includes('tồn tại') ||
-                lowerLeadText.includes('đã có') ||
-                lowerLeadText.includes('không cấp')
-            );
+            const isExistingAccount = Boolean(leadResult.isDuplicate || !leadResult.appCode);
 
             const unlockRes = await fetch(POPRESEARCH_API_URL, {
                 method: 'POST',
@@ -2023,13 +2058,20 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
             const unlockData = await unlockRes.json();
 
             if (unlockData.status === 'success') {
-                document.getElementById('userEmail').value = email;
-                localStorage.setItem('popresearch_email', email);
-                updateQuotaUI(unlockData.quota, true);
+                const emailInput = document.getElementById('userEmail');
+                if (emailInput.value.trim().toLowerCase() !== email) {
+                    emailInput.value = email;
+                    await loadUserProfile(false);
+                } else {
+                    lastLoadedEmail = email;
+                    localStorage.setItem('popresearch_email', email);
+                    updateQuotaUI(unlockData.quota, true);
+                }
+
                 closeUnlockModal();
 
                 if (unlockData.isNewAccount) {
-                    showAlert('success', `Đăng ký PopMinutes thành công. Bạn hiện có ${unlockData.quota.scriptCreditsAvailable} lượt mở khóa chuyên sâu.`);
+                    showAlert('success', `Tạo tài khoản PopMinutes thành công (Mã: ${leadResult.appCode}). Email hướng dẫn đăng nhập đã được gửi, bạn hiện có ${unlockData.quota.scriptCreditsAvailable} lượt mở khóa.`);
                 } else {
                     showAlert('success', `Email này đã có tài khoản PopMinutes. Hệ thống đã liên kết tài khoản hiện có (hiện còn ${unlockData.quota.scriptCreditsAvailable} lượt mở khóa).`);
                 }
@@ -2066,6 +2108,7 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
             document.getElementById('userEmail').focus();
             return;
         }
+        lastLoadedEmail = email;
         localStorage.setItem('popresearch_email', email);
 
         if (!taxId && !website && !companyName) {

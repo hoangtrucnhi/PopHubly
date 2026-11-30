@@ -12,6 +12,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* Tạm ẩn luồng thanh toán lẻ QR khi launch giai đoạn đầu */
+#btnPayQr,
+#qrPaymentModal,
+.qr-payment-box,
+.single-unlock-price {
+  display: none !important;
+}
         :root {
             --navy: #1B2B7A;
             --navy-deep: #131F5C;
@@ -1474,7 +1481,7 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
                 </div>
             </div>
 
-            <div class="option-card" onclick="showModalStep('qr')">
+            <div class="option-card hidden" onclick="showModalStep('qr')">
                 <div class="option-top">
                     <span class="option-tag option-tag-muted">Xác nhận tự động 24/7</span>
                     <span id="qrOptionPriceBadge" class="option-badge-muted">3.500đ / lượt</span>
@@ -1750,25 +1757,37 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
                         <span>Dùng 1 lượt mở khóa ngay (Còn ${q.scriptCreditsAvailable} lượt)</span>
                     </button>
                     <button type="button" onclick="openUnlockModal('choose')" class="lock-sub-link">
-                        Xem các cách nhận thêm lượt hoặc thanh toán QR
+                        Cách nhận thêm lượt mở khóa mỗi ngày
                     </button>
                 </div>
             `;
-        } else {
-            const priceLabel = q.isPopMinutesUser ? '2.500đ' : '3.500đ';
-            const descText = q.isPopMinutesUser
-                ? `Bạn đang có 0 lượt mở khóa. Tạo 1 biên bản trên <strong>App PopMinutes</strong> để nhận ngay <strong>+1 Nhanh, +1 Sâu, +1 Mở khóa</strong> trong ngày hoặc thanh toán QR <strong>${priceLabel}</strong>.`
-                : `Tạo tài khoản dùng thử <strong>PopMinutes</strong> để nhận <strong>10 lượt mở khóa</strong> (+1 lượt mỗi biên bản trong ngày) hoặc thanh toán QR <strong>${priceLabel}</strong>.`;
-
+        } else if (q.isPopMinutesUser) {
             overlayHtml = `
                 <div class="lock-card">
                     <div class="lock-icon-badge">
                         <i class="fa-solid fa-lock"></i>
                     </div>
                     <h3 class="lock-title">Mở khóa kịch bản Tư vấn &amp; Đàm phán</h3>
-                    <p class="lock-desc">${descText}</p>
-                    <button type="button" onclick="openUnlockModal('choose')" class="btn-main btn-full">
-                        <span>Mở khóa kịch bản chuyên sâu</span>
+                    <p class="lock-desc">
+                        Bạn đang có 0 lượt mở khóa. Tạo 1 biên bản trên <strong>App PopMinutes</strong> để nhận ngay <strong>+1 Quét nhanh, +1 Quét sâu, +1 Mở khóa</strong> trong ngày.
+                    </p>
+                    <a href="https://pophubly.com/popminutes/" target="_blank" rel="noopener" class="btn-main btn-full">
+                        <span>Mở App PopMinutes để tạo biên bản</span>
+                    </a>
+                </div>
+            `;
+        } else {
+            overlayHtml = `
+                <div class="lock-card">
+                    <div class="lock-icon-badge">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h3 class="lock-title">Mở khóa kịch bản Tư vấn &amp; Đàm phán</h3>
+                    <p class="lock-desc">
+                        Tạo tài khoản dùng thử <strong>PopMinutes</strong> để nhận ngay <strong>10 lượt mở khóa</strong> và cộng thêm <strong>+1 lượt</strong> mỗi biên bản trong ngày.
+                    </p>
+                    <button type="button" onclick="openUnlockModal('trial')" class="btn-main btn-full">
+                        <span>Đăng ký dùng thử PopMinutes &amp; Mở khóa</span>
                     </button>
                 </div>
             `;

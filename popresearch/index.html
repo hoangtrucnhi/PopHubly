@@ -1063,7 +1063,66 @@
             border-color: #FDE68A;
             color: #92400E;
         }
-
+        .reg-success-stage {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .reg-success-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            background: #ECFDF5;
+            color: #10B981;
+            border: 1.5px solid #A7F3D0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto;
+        }
+        .reg-success-heading {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin: 0;
+        }
+        .reg-email-pill {
+            display: inline-block;
+            background: var(--navy-pale);
+            color: var(--navy);
+            border: 1px solid rgba(27, 43, 122, 0.16);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            word-break: break-all;
+            margin: 0 auto;
+        }
+        .reg-spam-box {
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-radius: 16px;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 0.86rem;
+            color: #92400E;
+            line-height: 1.6;
+        }
+        .reg-spam-box strong {
+            color: #78350F;
+        }
+        .reg-benefit-box {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 0.86rem;
+            color: #334155;
+            line-height: 1.55;
+        }
         .site-footer {
             background: #F8FAFC;
             color: #64748B;
@@ -1517,7 +1576,26 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
                 <span>DÙNG THỬ 90 NGÀY &amp; MỞ KHÓA</span>
             </button>
         </form>
+        <div id="modalStepSuccess" class="reg-success-stage hidden">
+            <div class="reg-success-icon">
+                <i class="fa-solid fa-envelope-circle-check"></i>
+            </div>
+            <h4 id="regSuccessHeading" class="reg-success-heading">Vui lòng kiểm tra hộp thư của bạn</h4>
+            <div id="regSuccessEmailPill" class="reg-email-pill"></div>
 
+            <div id="regSuccessSpamNote" class="reg-spam-box">
+                Hệ thống đã gửi <strong>User ID</strong> và hướng dẫn đăng nhập PopMinutes tới email trên. Vui lòng kiểm tra cả mục <strong>Hộp thư đến (Inbox)</strong> và <strong>Thư rác / Quảng cáo (Spam / Promotions)</strong> (email thường tới sau 1–2 phút).
+            </div>
+
+            <div id="regSuccessBenefitBox" class="reg-benefit-box"></div>
+
+            <a href="https://pm.pophubly.com/" target="_blank" rel="noopener" class="btn-main btn-full">
+                <span>Mở App PopMinutes để đăng nhập</span>
+            </a>
+            <button type="button" onclick="closeUnlockModal()" class="btn-outline btn-full">
+                <span>Quay lại PopResearch</span>
+            </button>
+        </div>
         <div id="modalStepQr" class="qr-stage hidden">
             <div class="qr-frame">
                 <img id="vietqrImage" src="" alt="Mã QR thanh toán" class="qr-img">
@@ -1901,18 +1979,49 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
         showModalStep(initialStep);
     }
 
+    function renderRegistrationSuccessStep({ email, appCode, isNewAccount, credits }) {
+        const headingEl = document.getElementById('regSuccessHeading');
+        const emailPillEl = document.getElementById('regSuccessEmailPill');
+        const spamNoteEl = document.getElementById('regSuccessSpamNote');
+        const benefitBoxEl = document.getElementById('regSuccessBenefitBox');
+
+        emailPillEl.textContent = email;
+
+        if (isNewAccount) {
+            headingEl.textContent = 'Đăng ký thành công! Hãy kiểm tra Email';
+            spamNoteEl.innerHTML = `
+                Hệ thống đã gửi <strong>User ID</strong> và hướng dẫn đăng nhập lần đầu tới địa chỉ email trên.<br>
+                Vui lòng kiểm tra cả <strong>Hộp thư đến (Inbox)</strong> lẫn thư mục <strong>Thư rác / Quảng cáo (Spam / Promotions)</strong> nếu chưa thấy sau 1–2 phút.
+            `;
+            const codeLine = appCode ? ` &bull; Mã kích hoạt: <strong>${escapeHtml(appCode)}</strong>` : '';
+            benefitBoxEl.innerHTML = `
+                <strong>Quyền lợi trên PopResearch:</strong> Tài khoản của bạn đã được cộng sẵn <strong>${credits} lượt mở khóa chuyên sâu</strong>${codeLine}. Bạn có thể quay lại PopResearch để dùng ngay.
+            `;
+        } else {
+            headingEl.textContent = 'Tài khoản PopMinutes đã tồn tại';
+            spamNoteEl.innerHTML = `
+                Email này đã được đăng ký tài khoản PopMinutes trước đó nên hệ thống không gửi lại email kích hoạt mới. Hãy mở <strong>App PopMinutes</strong> để đăng nhập bằng mật khẩu/User ID cũ (hoặc tìm lại email kích hoạt cũ trong <strong>Inbox / Spam</strong>).
+            `;
+            benefitBoxEl.innerHTML = `
+                <strong>Trạng thái PopResearch:</strong> Đã liên kết thành công với tài khoản hiện có (hiện còn <strong>${credits} lượt mở khóa chuyên sâu</strong>).
+            `;
+        }
+    }
+
     function showModalStep(step) {
         stopQrPolling();
 
         const stepChoose = document.getElementById('modalStepChoose');
         const stepTrial = document.getElementById('unlockTrialForm');
         const stepQr = document.getElementById('modalStepQr');
+        const stepSuccess = document.getElementById('modalStepSuccess');
         const backBtn = document.getElementById('modalBackBtn');
         const titleEl = document.getElementById('unlockModalTitle');
 
         stepChoose.classList.add('hidden');
         stepTrial.classList.add('hidden');
         stepQr.classList.add('hidden');
+        if (stepSuccess) stepSuccess.classList.add('hidden');
 
         if (step === 'choose') {
             stepChoose.classList.remove('hidden');
@@ -1927,6 +2036,10 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
             backBtn.classList.remove('hidden');
             titleEl.textContent = 'Thanh toán mở khóa lẻ';
             initQrOrderAndStartPolling();
+        } else if (step === 'success') {
+            if (stepSuccess) stepSuccess.classList.remove('hidden');
+            backBtn.classList.add('hidden');
+            titleEl.textContent = 'Hoàn tất đăng ký PopMinutes';
         }
     }
 
@@ -2130,13 +2243,13 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
                     updateQuotaUI(unlockData.quota, true);
                 }
 
-                closeUnlockModal();
-
-                if (unlockData.isNewAccount) {
-                    showAlert('success', `Tạo tài khoản PopMinutes thành công (Mã: ${leadResult.appCode}). Email hướng dẫn đăng nhập đã được gửi, bạn hiện có ${unlockData.quota.scriptCreditsAvailable} lượt mở khóa.`);
-                } else {
-                    showAlert('success', `Email này đã có tài khoản PopMinutes. Hệ thống đã liên kết tài khoản hiện có (hiện còn ${unlockData.quota.scriptCreditsAvailable} lượt mở khóa).`);
-                }
+                renderRegistrationSuccessStep({
+                    email: email,
+                    appCode: leadResult.appCode || '',
+                    isNewAccount: Boolean(unlockData.isNewAccount),
+                    credits: unlockData.quota ? unlockData.quota.scriptCreditsAvailable : 0
+                });
+                showModalStep('success');
             } else {
                 throw new Error(unlockData.message || 'Lỗi kích hoạt quyền lợi.');
             }

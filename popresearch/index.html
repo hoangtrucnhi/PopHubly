@@ -2434,22 +2434,37 @@ Gói Enterprise: 100k/user/tháng, tối thiểu 10 user, tích hợp CRM toàn 
         const co = (card.scripts && card.scripts.consultation) || {};
         const ne = (card.scripts && card.scripts.negotiation) || {};
 
-        document.getElementById('tabApproach').innerHTML =
+        let approachHtml =
             makeScriptCard('Góc mở lời chủ đạo', ap.hook_angle || '') +
+            (ap.cold_call_opener ? makeScriptCard('Mở đầu qua điện thoại (20 giây)', ap.cold_call_opener) : '') +
             makeScriptCard('Tin nhắn Zalo / LinkedIn', ap.zalo_or_linkedin_msg || '') +
             makeScriptCard('Tiêu đề Email', ap.cold_email_subject || '') +
-            makeScriptCard('Nội dung Email', ap.cold_email_body || '');
+            makeScriptCard('Nội dung Email', ap.cold_email_body || '') +
+            (ap.follow_up_msg ? makeScriptCard('Tin nhắn Follow-up sau 3 ngày', ap.follow_up_msg) : '');
+        document.getElementById('tabApproach').innerHTML = approachHtml;
 
         const qText = (co.discovery_questions || []).map((q, idx) => `${idx + 1}. ${q}`).join('\n\n');
-        document.getElementById('consultContent').innerHTML =
-            makeScriptCard('Câu hỏi chẩn đoán', qText) +
+        const needsScenariosText = (co.needs_scenarios || [])
+            .map(item => `▪ ${item.situation || ''}\n→ Gợi ý phản hồi: ${item.response_script || ''}`)
+            .join('\n\n');
+
+        let consultHtml =
+            makeScriptCard('Câu hỏi khai thác nhu cầu (4 tầng)', qText) +
+            (needsScenariosText ? makeScriptCard('Tình huống đào sâu nhu cầu thực tế', needsScenariosText) : '') +
             makeScriptCard('Định vị giá trị', co.value_pitch || '') +
             makeScriptCard('Hóa giải rào cản ngầm', co.hidden_objection_to_preempt || '');
+        document.getElementById('consultContent').innerHTML = consultHtml;
 
-        document.getElementById('negotiateContent').innerHTML =
+        const objectionText = (ne.objection_handling || [])
+            .map(item => `▪ ${item.objection || ''}\n→ Lời thoại xử lý: ${item.reframe_script || ''}`)
+            .join('\n\n');
+
+        let negotiateHtml =
             makeScriptCard('Đòn bẩy thương lượng', ne.leverage_strategy || '') +
-            makeScriptCard('Xử lý lăn tăn chi phí', ne.concession_script || '') +
+            (objectionText ? makeScriptCard('Xử lý 3 tình huống từ chối phổ biến', objectionText) : '') +
+            makeScriptCard('Xử lý lăn tăn & Nhượng bộ có điều kiện', ne.concession_script || '') +
             makeScriptCard('Chốt bước tiếp theo', ne.closing_next_step || '');
+        document.getElementById('negotiateContent').innerHTML = negotiateHtml;
 
         renderLockOverlays(Boolean(isTargetUnlocked));
     }

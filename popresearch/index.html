@@ -1219,6 +1219,91 @@
         @media (max-width: 640px) {
             .footer-grid { grid-template-columns: 1fr; gap: 28px; }
         }
+        /* === 1. DESKTOP: TIÊU ĐỀ NẰM NGANG 1 HÀNG, KHÔNG GÃY KHUNG HIGHLIGHT === */
+.main-wrap h1 {
+    max-width: 100% !important;
+    font-size: clamp(1.65rem, 2.95vw, 2.5rem) !important;
+    line-height: 1.25 !important;
+}
+
+.main-wrap h1 span {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* === 2. MOBILE (<= 768px): HEADER GỌN 2 HÀNG & KHÔNG ĐÈ LÊN TIÊU ĐỀ === */
+@media (max-width: 768px) {
+    body {
+        padding-top: 116px !important;
+    }
+
+    .nav-mini {
+        padding: 10px 14px !important;
+    }
+
+    /* Sắp xếp lại thanh điều hướng: Hàng 1 (Logo + Nút dùng thử), Hàng 2 (Dải quota trượt ngang) */
+    .nav-mini > div {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+    }
+
+    /* Logo bên trái hàng 1 */
+    .nav-mini > div > *:first-child {
+        order: 1;
+    }
+
+    /* Nút "Dùng thử PopMinutes" bên phải hàng 1 */
+    .nav-mini > div > *:last-child {
+        order: 2;
+        padding: 7px 14px !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Cụm 4 thẻ Quét nhanh / Quét sâu / Mở khóa / Đồng bộ xuống hàng 2, cuộn ngang mượt */
+    .nav-mini > div > *:nth-child(2) {
+        order: 3;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+    }
+
+    .nav-mini > div > *:nth-child(2)::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-mini > div > *:nth-child(2) > * {
+        flex-shrink: 0 !important;
+        font-size: 0.75rem !important;
+        padding: 5px 10px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Căn chỉnh lại tiêu đề và khung nhập Email cho thoáng trên màn hình nhỏ */
+    .main-wrap {
+        padding-top: 16px !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .main-wrap h1 {
+        font-size: 1.55rem !important;
+        line-height: 1.3 !important;
+    }
+
+    .main-wrap h1 span {
+        white-space: normal;
+        padding: 2px 8px !important;
+    }
+}
     </style>
 </head>
 <body class="bg-noise">
@@ -1255,7 +1340,7 @@
     <div class="wide-container">
 
         <div class="hero-block">
-            <span class="hero-eyebrow">PopHubly Sales Intelligence</span>
+            <span class="hero-eyebrow">Sales Intelligence</span>
             <h1 class="title-bold">
                 Nghiên cứu khách hàng B2B &amp; <span class="highlight-violet">Kịch bản chốt deal</span>
             </h1>

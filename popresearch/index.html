@@ -1304,6 +1304,106 @@
         padding: 2px 8px !important;
     }
 }
+        /* === 1. XÓA CÁC DẤU CHẤM (DOT PATTERN) Ở BACKGROUND === */
+body.bg-noise,
+.bg-noise {
+    background-image: none !important;
+    background-color: #ffffff !important;
+}
+
+body.bg-noise::before,
+body.bg-noise::after,
+.bg-noise::before,
+.bg-noise::after {
+    background-image: none !important;
+    content: none !important;
+}
+
+/* === 2. HIỆU ỨNG KÍCH THÍCH THỊ GIÁC CHO NÚT "DÙNG THỬ POPMINUTES" === */
+.nav-mini > div > *:last-child {
+    position: relative !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    box-shadow: 0 4px 14px rgba(27, 43, 122, 0.25) !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease !important;
+    animation: popCtaPulse 3.2s infinite ease-in-out;
+}
+
+/* Vệt sáng quét nhẹ định kỳ qua nút */
+.nav-mini > div > *:last-child::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -60%;
+    width: 42%;
+    height: 140%;
+    background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.34) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-22deg);
+    pointer-events: none;
+    animation: popCtaShimmer 3.2s infinite ease-in-out;
+}
+
+.nav-mini > div > *:last-child:hover {
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 8px 22px rgba(27, 43, 122, 0.36) !important;
+}
+
+.nav-mini > div > *:last-child:active {
+    transform: scale(0.97) !important;
+}
+
+@keyframes popCtaShimmer {
+    0%, 58% {
+        left: -60%;
+    }
+    100% {
+        left: 145%;
+    }
+}
+
+@keyframes popCtaPulse {
+    0%, 100% {
+        box-shadow: 0 4px 14px rgba(27, 43, 122, 0.24), 0 0 0 0 rgba(74, 102, 160, 0.32);
+    }
+    50% {
+        box-shadow: 0 6px 18px rgba(27, 43, 122, 0.34), 0 0 0 6px rgba(74, 102, 160, 0);
+    }
+}
+
+/* === 3. MOBILE: CẶP NÚT "QUÉT NHANH" & "QUÉT SÂU" NẰM NGANG, CO GIÃN THEO MÀN HÌNH === */
+@media (max-width: 768px) {
+    .main-wrap div:has(> button + button):not(:has(> button + button + button)) {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .main-wrap div:has(> button + button):not(:has(> button + button + button)) > button {
+        flex: 1 1 calc(50% - 5px) !important;
+        min-width: 0 !important;
+        width: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        padding: 11px 10px !important;
+        font-size: clamp(0.82rem, 3.5vw, 0.92rem) !important;
+        white-space: nowrap !important;
+    }
+
+    .main-wrap div:has(> button + button):not(:has(> button + button + button)) > :not(button) {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+    }
+}
     </style>
 </head>
 <body class="bg-noise">

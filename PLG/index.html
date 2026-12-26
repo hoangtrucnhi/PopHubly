@@ -38,7 +38,7 @@
       margin: 0 auto;
     }
 
-    /* ===== HEADER (Granola style: clean, floating, minimal) ===== */
+    /* ===== HEADER (Granola style) ===== */
     .header-wrap {
       position: sticky;
       top: 14px;
@@ -146,10 +146,10 @@
 
     /* ===== HERO + 60s SANDBOX ===== */
     .hero {
-      padding: 64px 0 48px;
+      padding: 64px 0 36px;
       text-align: center;
     }
-    .trust-pill {
+    .eyebrow-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -160,12 +160,6 @@
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 20px;
-    }
-    .trust-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
     }
     .hero h1 {
       font-size: clamp(34px, 5vw, 60px);
@@ -184,7 +178,7 @@
 
     /* Sandbox Card */
     .sandbox {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       background: #fff;
       border: 1px solid var(--line);
@@ -230,7 +224,7 @@
     }
     .sandbox-body {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
+      grid-template-columns: 1fr 1.15fr;
       gap: 16px;
     }
     .input-box, .output-box {
@@ -280,7 +274,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
     .out-badge {
       font-size: 11px;
@@ -302,29 +298,66 @@
       border-radius: 10px;
       padding: 10px 12px;
     }
+    .out-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
     .out-card strong {
-      display: block;
       font-size: 12px;
       color: #475569;
-      margin-bottom: 2px;
+    }
+    .cite-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .save-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px dashed var(--line);
+      flex-wrap: wrap;
+    }
+
+    /* ===== SYNC & CRM STRIP ===== */
+    .sync-strip {
+      padding: 18px 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      color: #64748b;
+      font-size: 13px;
+    }
+    .sync-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 12.5px;
     }
 
     /* ===== CLAY-STYLE STACKING CARDS ===== */
     .stack-section {
-      padding: 72px 0 40px;
+      padding: 48px 0 40px;
     }
     .section-head {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 48px;
+      max-width: 700px;
+      margin: 0 auto 40px;
     }
     .section-head h2 {
       font-size: clamp(28px, 4vw, 44px);
@@ -352,7 +385,7 @@
       align-items: center;
       border: 1px solid rgba(15, 23, 42, 0.06);
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
-      min-height: 410px;
+      min-height: 390px;
     }
     .clay-card.c1 { background: var(--card-blue); top: 90px; }
     .clay-card.c2 { background: var(--card-peach); top: 112px; }
@@ -383,8 +416,6 @@
       color: #334155;
       max-width: 400px;
     }
-
-    /* Visual mockup panel inside Clay cards */
     .visual-stage {
       background: #ffffff;
       border-radius: 18px;
@@ -439,9 +470,9 @@
       50% { transform: scaleY(1); }
     }
 
-    /* ===== PRICING (3 COLUMNS, VALUE METRIC) ===== */
+    /* ===== PRICING ===== */
     .pricing {
-      padding: 90px 0 80px;
+      padding: 84px 0 56px;
     }
     .price-grid {
       display: grid;
@@ -479,6 +510,11 @@
       letter-spacing: -0.03em;
       margin: 12px 0 4px;
     }
+    .p-amount span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
     .p-note { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
     .p-list {
       list-style: none;
@@ -504,6 +540,53 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+    }
+
+    /* ===== SOCIAL PROOF & FAQ ===== */
+    .proof-faq {
+      padding: 24px 0 76px;
+      display: grid;
+      gap: 32px;
+    }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .metric-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      background: var(--soft);
+    }
+    .metric-num {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+    .metric-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .faq-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      background: #fff;
+    }
+    .faq-card h4 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .faq-card p {
+      font-size: 13.5px;
+      color: var(--muted);
     }
 
     /* ===== FOOTER ===== */
@@ -559,7 +642,7 @@
 
     @media (max-width: 900px) {
       nav { display: none; }
-      .sandbox-body, .clay-card, .price-grid { grid-template-columns: 1fr; }
+      .sandbox-body, .clay-card, .price-grid, .metrics-row, .faq-grid { grid-template-columns: 1fr; }
       .clay-card { position: static; padding: 26px; min-height: auto; }
     }
   </style>
@@ -577,6 +660,7 @@
         <a href="#sandbox">Dùng thử ngay</a>
         <a href="#workflow">Trước – Trong – Sau</a>
         <a href="#pricing">Bảng giá</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="header-actions">
         <button class="btn-ghost" onclick="openModal('Đăng nhập nhanh để xem lịch sử cuộc gặp của bạn.')">Đăng nhập</button>
@@ -587,10 +671,7 @@
 
   <!-- HERO + 60s SANDBOX -->
   <section class="hero container" id="sandbox">
-    <div class="trust-pill">
-      <span class="trust-dot"></span>
-      Bảo mật riêng tư · Tự động xóa audio sau phiên
-    </div>
+    <div class="eyebrow-pill">PopMinutes PLG 2.0 · Dành cho Sales gặp khách trực tiếp</div>
     <h1>Trợ lý AI trọn chu trình<br>cho Sales gặp khách trực tiếp</h1>
     <p class="sub">Không cần tạo tài khoản. Nhập tên khách hàng hoặc dán nhanh ghi chú họp để nhận Battlecard, Biên bản & Email follow-up trong 60 giây.</p>
 
@@ -605,12 +686,13 @@
 
       <div class="sandbox-body">
         <div class="input-box">
+          <!-- Progressive Disclosure: chỉ hiển thị 1 ô đúng với tab đang chọn -->
           <div id="mode-research">
-            <label>Tên công ty hoặc website khách hàng</label>
+            <label for="companyInput">Tên công ty hoặc website khách hàng</label>
             <input id="companyInput" type="text" value="Cà phê Sóng Xanh (chuỗi 12 cửa hàng)" />
           </div>
           <div id="mode-meeting" style="display:none;">
-            <label>Dán nhanh ghi chú thô sau cuộc gặp</label>
+            <label for="noteInput">Dán nhanh ghi chú thô sau cuộc gặp</label>
             <textarea id="noteInput" rows="4">Gặp anh Minh (CEO). Đang cần rút ngắn thời gian chốt biên bản cho đội sales thị trường 15 người. Ngân sách khoảng 5-8 triệu/tháng. Hẹn gửi báo giá trước thứ 5.</textarea>
           </div>
           <div class="sandbox-actions">
@@ -627,11 +709,17 @@
             </div>
             <div class="out-content" id="outContent">
               <div class="out-card">
-                <strong>Insight mở lời</strong>
+                <div class="out-card-top">
+                  <strong>Insight mở lời</strong>
+                  <span class="cite-chip">Nguồn: Website công ty</span>
+                </div>
                 Nhấn vào tốc độ chuẩn hóa vận hành khi mở rộng chuỗi cửa hàng và giảm thất thoát thông tin sau các buổi gặp trực tiếp.
               </div>
               <div class="out-card">
-                <strong>Câu hỏi khai thác</strong>
+                <div class="out-card-top">
+                  <strong>Câu hỏi khai thác</strong>
+                  <span class="cite-chip">Hồ sơ ngành F&B</span>
+                </div>
                 “Hiện tại sau mỗi buổi gặp nhà cung cấp, team anh tổng hợp lại cam kết mất bao lâu?”
               </div>
             </div>
@@ -645,6 +733,16 @@
     </div>
   </section>
 
+  <!-- CRM & WORKFLOW SYNC -->
+  <div class="sync-strip container">
+    <span>Đồng bộ dữ liệu xuyên suốt:</span>
+    <span class="sync-pill">HubSpot</span>
+    <span class="sync-pill">Salesforce</span>
+    <span class="sync-pill">Trello</span>
+    <span class="sync-pill">Google Tasks</span>
+    <span class="sync-pill">Google Calendar</span>
+  </div>
+
   <!-- CLAY-STYLE STACKING CARDS (Trước - Trong - Sau) -->
   <section class="stack-section container" id="workflow">
     <div class="section-head">
@@ -653,7 +751,6 @@
     </div>
 
     <div class="stack-wrap">
-      <!-- Card 1 -->
       <article class="clay-card c1">
         <div>
           <span class="step-pill">01 · TRƯỚC CUỘC GẶP</span>
@@ -673,12 +770,11 @@
         </div>
       </article>
 
-      <!-- Card 2 -->
       <article class="clay-card c2">
         <div>
           <span class="step-pill">02 · TRONG CUỘC GẶP</span>
           <h3>Tập trung trò chuyện, AI lo phần nghe</h3>
-          <p>Ghi âm tối giản ngay trên điện thoại. Không làm gián đoạn cuộc đối thoại trực tiếp với khách.</p>
+          <p>Ghi âm tối giản ngay trên thiết bị. Không làm gián đoạn cuộc đối thoại trực tiếp với khách.</p>
         </div>
         <div class="visual-stage">
           <div class="vs-bar"><span class="vs-dot"></span><span class="vs-dot"></span><span class="vs-dot"></span></div>
@@ -694,18 +790,17 @@
         </div>
       </article>
 
-      <!-- Card 3 -->
       <article class="clay-card c3">
         <div>
           <span class="step-pill">03 · SAU CUỘC GẶP</span>
           <h3>Biên bản, Task & Email sẵn sàng gửi</h3>
-          <p>Tự động bóc tách hành động cần làm, đồng bộ lịch và soạn sẵn email follow-up đúng giọng của bạn.</p>
+          <p>Tự động bóc tách hành động cần làm, đẩy sang CRM/Calendar và soạn sẵn email follow-up đúng giọng của bạn.</p>
         </div>
         <div class="visual-stage">
           <div class="vs-bar"><span class="vs-dot"></span><span class="vs-dot"></span><span class="vs-dot"></span></div>
           <div class="vs-item">
-            <div class="vs-label">Task được tạo tự động</div>
-            <div class="vs-text">✓ Gửi đề xuất triển khai · Hạn: Thứ 5</div>
+            <div class="vs-label">Task & CRM sync</div>
+            <div class="vs-text">✓ Đã đẩy Deal note sang HubSpot & hạn Thứ 5</div>
           </div>
           <div class="vs-item">
             <div class="vs-label">Email follow-up</div>
@@ -716,10 +811,10 @@
     </div>
   </section>
 
-  <!-- PRICING: 3 COLUMNS + UNLIMITED MEMBERS -->
+  <!-- PRICING: 3 COLUMNS + UNLIMITED MEMBERS + CLEAR CYCLE/QUOTA -->
   <section class="pricing container" id="pricing">
     <div class="section-head">
-      <h2>Bảng giá đơn giản theo lượt dùng</h2>
+      <h2>Bảng giá minh bạch theo chu kỳ tháng</h2>
       <p>Không khóa đầu người. Mời đồng nghiệp và sếp vào xem chung hoàn toàn miễn phí.</p>
     </div>
 
@@ -727,13 +822,13 @@
       <div class="price-card">
         <div>
           <h3>Cá nhân</h3>
-          <div class="p-amount">319.000đ</div>
-          <div class="p-note">Phù hợp Sales độc lập</div>
+          <div class="p-amount">319.000đ <span>/ tháng</span></div>
+          <div class="p-note">Bao gồm 30 lượt Research & Biên bản AI / tháng</div>
           <ul class="p-list">
             <li>Dùng thử miễn phí theo lượt đầu tiên</li>
             <li>Research & Battlecard AI trước khi gặp</li>
             <li>Biên bản + Task + Email follow-up</li>
-            <li>Xóa audio tự động sau phiên</li>
+            <li>Đồng bộ Google Tasks & Calendar</li>
           </ul>
         </div>
         <button class="btn-ghost" style="width:100%;" onclick="openModal('Bắt đầu gói Cá nhân — vào thẳng app không cần chờ email kích hoạt.')">Bắt đầu ngay</button>
@@ -743,13 +838,13 @@
         <div>
           <span class="p-tag">Phổ biến nhất</span>
           <h3>Đội nhóm</h3>
-          <div class="p-amount">2.790.000đ</div>
-          <div class="p-note">Không giới hạn thành viên</div>
+          <div class="p-amount">2.790.000đ <span>/ tháng</span></div>
+          <div class="p-note">Bao gồm 350 lượt AI / tháng · Không giới hạn thành viên</div>
           <ul class="p-list">
             <li><strong>Không giới hạn</strong> tài khoản mời vào chung</li>
-            <li>Hạn mức lớn lượt Research & Biên bản AI</li>
-            <li>Đồng bộ Trello, Google Tasks & Calendar</li>
+            <li>Đồng bộ 2 chiều Trello, HubSpot & Salesforce</li>
             <li>Chia sẻ kết quả nhanh qua Zalo, Email, LinkedIn</li>
+            <li>Thư viện Battlecard dùng chung cho team</li>
           </ul>
         </div>
         <button class="btn-fathom lg" style="width:100%;" onclick="openModal('Tạo workspace Đội nhóm — mời không giới hạn thành viên.')">Dùng cho đội nhóm</button>
@@ -758,12 +853,12 @@
       <div class="price-card">
         <div>
           <h3>Doanh nghiệp</h3>
-          <div class="p-amount">8.090.000đ</div>
-          <div class="p-note">Không giới hạn thành viên</div>
+          <div class="p-amount">8.090.000đ <span>/ tháng</span></div>
+          <div class="p-note">Bao gồm 1.200 lượt AI / tháng · Không giới hạn thành viên</div>
           <ul class="p-list">
             <li><strong>Không giới hạn</strong> tài khoản toàn công ty</li>
-            <li>Khối lượng lớn Research & Biên bản đa ngôn ngữ</li>
-            <li>Tùy chỉnh mẫu biên bản theo quy trình riêng</li>
+            <li>Biên bản đa ngôn ngữ & mẫu chuẩn riêng</li>
+            <li>Phân quyền & kiểm soát đồng bộ CRM</li>
             <li>Hỗ trợ triển khai ưu tiên</li>
           </ul>
         </div>
@@ -780,9 +875,42 @@
     </div>
   </section>
 
+  <!-- SOCIAL PROOF & FAQ -->
+  <section class="proof-faq container" id="faq">
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-num">44+</div>
+        <div class="metric-desc">Người dùng thực tế đang vận hành cuộc gặp</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">6+</div>
+        <div class="metric-desc">Doanh nghiệp & đội Sales triển khai</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">864+ giờ</div>
+        <div class="metric-desc">Thời lượng phiên làm việc được ghi nhận</div>
+      </div>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-card">
+        <h4>Có bot tham gia vào cuộc họp online không?</h4>
+        <p>Không. PopMinutes tối ưu cho gặp trực tiếp và luồng xử lý chủ động — không chèn bot gây ngại cho khách hàng.</p>
+      </div>
+      <div class="faq-card">
+        <h4>File ghi âm được xử lý và xóa thế nào?</h4>
+        <p>Audio chỉ phục vụ trích xuất nội dung theo phiên và được xóa tự động sau khi hoàn tất tổng hợp theo chính sách lưu trữ của workspace.</p>
+      </div>
+      <div class="faq-card">
+        <h4>Có xuất hóa đơn VAT cho công ty không?</h4>
+        <p>Có. Hỗ trợ xuất hóa đơn VAT đầy đủ cho gói Đội nhóm, Doanh nghiệp và hợp đồng tùy chỉnh.</p>
+      </div>
+    </div>
+  </section>
+
   <footer class="container">
     <div>© 2026 PopMinutes · Trợ lý AI cho Sales gặp khách trực tiếp</div>
-    <div>Bảo mật riêng tư · Tự động xóa audio sau phiên</div>
+    <div>HubSpot · Salesforce · Trello · Google Workspace</div>
   </footer>
 
   <!-- DELAYED SIGNUP MODAL -->
@@ -797,7 +925,6 @@
   </div>
 
   <script>
-    // Tab switch in Sandbox
     let currentMode = 'research';
     const tabs = document.querySelectorAll('.s-tab');
     const modeResearch = document.getElementById('mode-research');
@@ -822,23 +949,35 @@
         outBadge.textContent = 'Battlecard sẵn sàng';
         outContent.innerHTML = `
           <div class="out-card">
-            <strong>Insight mở lời cho ${company}</strong>
+            <div class="out-card-top">
+              <strong>Insight mở lời cho ${company}</strong>
+              <span class="cite-chip">Nguồn: Website công ty</span>
+            </div>
             Tập trung vào bài toán chuẩn hóa thông tin sau các buổi gặp trực tiếp để giảm trễ follow-up và tăng tỷ lệ chốt đơn.
           </div>
           <div class="out-card">
-            <strong>Câu hỏi khai thác</strong>
+            <div class="out-card-top">
+              <strong>Câu hỏi khai thác</strong>
+              <span class="cite-chip">Hồ sơ ngành mục tiêu</span>
+            </div>
             “Hiện tại team bên mình mất bao lâu để gửi lại tóm tắt & đầu việc sau mỗi buổi gặp khách?”
           </div>`;
       } else {
         outBadge.textContent = 'Biên bản + Task + Email';
         outContent.innerHTML = `
           <div class="out-card">
-            <strong>Tóm tắt & Task</strong>
+            <div class="out-card-top">
+              <strong>Tóm tắt & Task</strong>
+              <span class="cite-chip">Trích từ ghi chú 02:15</span>
+            </div>
             • Khách hàng cần rút ngắn thời gian chốt biên bản cho đội Sales.<br>
             • Task: Gửi báo giá gói Đội nhóm trước thứ Năm.
           </div>
           <div class="out-card">
-            <strong>Email follow-up nháp</strong>
+            <div class="out-card-top">
+              <strong>Email follow-up nháp</strong>
+              <span class="cite-chip">Khớp cam kết cuộc họp</span>
+            </div>
             “Chào anh, em gửi tóm tắt nhanh các điểm hai bên vừa trao đổi cùng đề xuất phù hợp cho team mình…”
           </div>`;
       }
@@ -849,7 +988,6 @@
       setTimeout(renderSandboxOutput, 450);
     });
 
-    // Modal
     const modal = document.getElementById('authModal');
     function openModal(text) {
       document.getElementById('modalDesc').textContent = text;

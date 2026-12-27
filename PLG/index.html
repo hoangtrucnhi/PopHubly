@@ -66,7 +66,7 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       text-decoration: none;
       color: var(--ink);
       font-weight: 800;
@@ -74,16 +74,11 @@
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
-    .logo-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #2563eb, #7c3aed, #ec4899);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 800;
+    .logo-svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
     }
     nav { display: flex; align-items: center; gap: 22px; }
     nav a {
@@ -102,7 +97,7 @@
     .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     /* Bỏ đổ bóng ở tất cả button */
-    button, .btn-ghost, .btn-fathom, .btn-step, .btn-step-ghost, .btn-rec, .file-label, .btn-google {
+    button, .btn-ghost, .btn-fathom, .btn-step, .btn-step-ghost, .btn-rec, .file-label, .btn-google, .btn-linkedin {
       box-shadow: none !important;
     }
 
@@ -634,7 +629,7 @@
       50% { transform: scaleY(1); }
     }
 
-    /* ===== PRICING (Học theo Clay 2296.jpg) ===== */
+    /* ===== PRICING (Học theo Clay) ===== */
     .pricing { padding: 70px 0 40px; }
     .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .clay-price-card {
@@ -697,7 +692,7 @@
     .p-list { list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: #334155; }
     .p-list li::before { content: "✓"; color: #7c3aed; font-weight: 800; margin-right: 8px; }
 
-    /* ===== FIREFLIES INTEGRATIONS + HERO PURPLE GRADIENT ===== */
+    /* ===== FIREFLIES STYLE INTEGRATIONS + HERO PURPLE GRADIENT ===== */
     .fireflies-sync-wrap { padding: 28px 0 56px; }
     .fireflies-shell {
       border-radius: 24px;
@@ -757,6 +752,10 @@
       font-size: 13px;
       color: #fff;
       flex-shrink: 0;
+    }
+    .tool-badge.light {
+      background: #ffffff;
+      border: 1px solid var(--line);
     }
     .tool-tile strong { display: block; font-size: 14px; }
     .tool-tile span { font-size: 12px; color: var(--muted); }
@@ -863,7 +862,10 @@
   <div class="header-wrap">
     <header>
       <a href="#" class="logo">
-        <span class="logo-mark">P</span>
+        <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M48 64 C66 64 76 52 76 38 C76 22 64 10 48 10 C32 10 22 22 22 38 V72 C22 81 29 88 38 88 C47 88 53 81 53 72 V56 C53 47 47 42 48 38" stroke="#110E25" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="37" r="7.5" fill="#5D2BF5"/>
+        </svg>
         <span>PopMinutes</span>
       </a>
       <nav>
@@ -1108,7 +1110,7 @@
     </div>
   </section>
 
-  <!-- PRICING (Học theo Clay 2296.jpg) -->
+  <!-- PRICING (Học theo Clay) -->
   <section class="pricing container" id="pricing">
     <div class="section-head">
       <h2>Bảng giá minh bạch theo chu kỳ tháng</h2>
@@ -1204,7 +1206,12 @@
           <div><strong>Google Tasks</strong><span>Giao đầu việc tự động</span></div>
         </div>
         <div class="tool-tile">
-          <div class="tool-badge" style="background:linear-gradient(135deg,#2563eb,#7c3aed);">P</div>
+          <div class="tool-badge light">
+            <svg width="24" height="24" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M48 64 C66 64 76 52 76 38 C76 22 64 10 48 10 C32 10 22 22 22 38 V72 C22 81 29 88 38 88 C47 88 53 81 53 72 V56 C53 47 47 42 48 38" stroke="#110E25" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="50" cy="37" r="8" fill="#5D2BF5"/>
+            </svg>
+          </div>
           <div><strong>PopSync</strong><span>Chia sẻ Zalo, Email, LinkedIn</span></div>
         </div>
       </div>

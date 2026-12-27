@@ -160,15 +160,15 @@
       100% { background-position: 240% 50%; }
     }
 
-    .btn-dark-pill {
-      border: none;
-      background: #0f172a;
-      color: #fff;
+    .btn-next-soft {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
       height: 38px;
       padding: 0 16px;
       border-radius: 999px;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
@@ -176,9 +176,13 @@
       justify-content: center;
       gap: 6px;
       line-height: 1;
-      transition: background 0.14s ease, transform 0.14s ease;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
-    .btn-dark-pill:hover { background: #1e293b; transform: translateY(-1px); }
+    .btn-next-soft:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
 
     /* ===== PHẦN ĐẦU TRANG ===== */
     .hero-stage {
@@ -503,8 +507,6 @@
       margin-bottom: 10px;
     }
     .clay-card p { font-size: 15px; color: #334155; max-width: 380px; margin-bottom: 0; }
-
-    /* Giữ nguyên khoảng cách vị trí các nút bên dưới */
     .step-spacer { height: 52px; }
 
     .step-cta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -700,8 +702,8 @@
       font-weight: 700;
       font-size: 15px;
     }
-    /* Gói Cá nhân: tông xám đậm dễ đọc chữ */
-    .clay-price-top.t1 { background: linear-gradient(90deg, #475569, #64748b); }
+    /* Gói Cá nhân: xám phẳng, không gradient */
+    .clay-price-top.t1 { background: #64748b; }
     .clay-price-top.t2 { background: linear-gradient(90deg, #4f46e5, #7c3aed); }
     .clay-price-top.t3 { background: linear-gradient(90deg, #0f172a, #334155); }
     .clay-pill {
@@ -736,13 +738,13 @@
       padding: 0 16px;
       border-radius: 999px;
       border: none;
-      background: #475569;
+      background: #64748b;
       color: #fff;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
-    .clay-cta-gray:hover { background: #334155; }
+    .clay-cta-gray:hover { background: #475569; }
     .clay-cta-dark {
       width: 100%;
       height: 44px;
@@ -923,7 +925,7 @@
       .sandbox-actions { flex-direction: column; align-items: stretch; }
       .sandbox-cta-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
       .sandbox-cta-group .btn-fathom,
-      .sandbox-cta-group .btn-dark-pill { width: 100%; height: 42px; }
+      .sandbox-cta-group .btn-next-soft { width: 100%; height: 42px; }
       .fireflies-shell { padding: 24px 18px; }
     }
     @media (max-width: 400px) {
@@ -940,11 +942,12 @@
   <div class="header-wrap">
     <header>
       <a href="#" class="logo">
-        <!-- Logo chữ P hở đúng mẫu: móc cong ngoài tách rời nét trong -->
-        <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M52 14 C70 14 82 25 82 40 C82 55 70 66 52 66" stroke="#110E25" stroke-width="5.6" stroke-linecap="round"/>
-          <path d="M22 36 C22 21 33 12 46 12 C56 12 63 18 63 26 C63 34 57 39 48 41 V76 C48 84 42 90 34 90 C26 90 21 84 21 76 V54" stroke="#110E25" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="51" cy="39" r="7.5" fill="#5D2BF5"/>
+        <!-- Logo chữ P đúng ảnh mẫu (2309.jpg): viền ngoài hở móc, nét trong nối vào chấm tím -->
+        <svg class="logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M56 26 C81 26 98 41 98 61 C98 81 82 95 60 95 C53 95 48 93 45 90" stroke="#141026" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M34 94 V47 C34 33 43 26 56 26" stroke="#141026" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 61 C50 64 46 72 46 84 V96 C46 102 42 106 37 106 C32 106 28 102 28 96 V82" stroke="#141026" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="61" cy="61" r="10.5" fill="#4F3DF5"/>
         </svg>
         <span>PopMinutes</span>
       </a>
@@ -972,7 +975,7 @@
             <button class="s-tab active" data-mode="research">Nghiên cứu khách</button>
             <button class="s-tab" data-mode="audio">Ghi âm / Tải tệp</button>
           </div>
-          <div class="sandbox-meta">Trải nghiệm không cần đăng nhập</div>
+          <div class="sandbox-meta" id="stepIndicator">Bước 1/3 · Nghiên cứu</div>
         </div>
 
         <div class="sandbox-body">
@@ -998,7 +1001,7 @@
               <span style="font-size:12px; color:#64748b;">Miễn phí các lượt đầu tiên</span>
               <div class="sandbox-cta-group">
                 <button class="btn-fathom" id="runSandboxBtn">Chạy AI ngay →</button>
-                <button type="button" class="btn-dark-pill" id="continueStepBtn">Tiếp tục</button>
+                <button type="button" class="btn-next-soft" id="continueStepBtn">Tiếp tục</button>
               </div>
             </div>
           </div>
@@ -1305,10 +1308,11 @@
         </div>
         <div class="tool-tile">
           <div class="tool-icon">
-            <svg width="24" height="24" viewBox="0 0 100 100" fill="none">
-              <path d="M52 14 C70 14 82 25 82 40 C82 55 70 66 52 66" stroke="#110E25" stroke-width="6" stroke-linecap="round"/>
-              <path d="M22 36 C22 21 33 12 46 12 C56 12 63 18 63 26 C63 34 57 39 48 41 V76 C48 84 42 90 34 90 C26 90 21 84 21 76 V54" stroke="#110E25" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="51" cy="39" r="8" fill="#5D2BF5"/>
+            <svg width="24" height="24" viewBox="0 0 120 120" fill="none">
+              <path d="M56 26 C81 26 98 41 98 61 C98 81 82 95 60 95 C53 95 48 93 45 90" stroke="#141026" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M34 94 V47 C34 33 43 26 56 26" stroke="#141026" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M60 61 C50 64 46 72 46 84 V96 C46 102 42 106 37 106 C32 106 28 102 28 96 V82" stroke="#141026" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="61" cy="61" r="11" fill="#4F3DF5"/>
             </svg>
           </div>
           <div><strong>PopSync</strong><span>Chia sẻ Zalo, Thư, LinkedIn</span></div>
@@ -1427,7 +1431,7 @@
       });
     });
 
-    let currentMode = 'research';
+    // Luồng 3 bước chuẩn: 1 = Research, 2 = Ghi âm/Tải tệp -> Biên bản & Task, 3 = Gửi email & Đồng bộ -> Đăng nhập
     let stepIndex = 0;
     let isRecording = false;
     let selectedFileName = '';
@@ -1436,6 +1440,9 @@
     const tabs = document.querySelectorAll('.s-tab');
     const modeResearch = document.getElementById('mode-research');
     const modeAudio = document.getElementById('mode-audio');
+    const stepIndicator = document.getElementById('stepIndicator');
+    const runSandboxBtn = document.getElementById('runSandboxBtn');
+    const continueStepBtn = document.getElementById('continueStepBtn');
     const outTitle = document.getElementById('outTitle');
     const outBadge = document.getElementById('outBadge');
     const idleVisual = document.getElementById('idleVisual');
@@ -1443,29 +1450,54 @@
     const saveRow = document.getElementById('saveRow');
     const toggleExpandBtn = document.getElementById('toggleExpandBtn');
 
-    function switchSandboxMode(mode) {
-      tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
-      currentMode = mode;
-      stepIndex = mode === 'research' ? 0 : 1;
-      modeResearch.style.display = currentMode === 'research' ? 'block' : 'none';
-      modeAudio.style.display = currentMode === 'audio' ? 'block' : 'none';
-      idleVisual.style.display = 'grid';
-      outContent.style.display = 'none';
-      outContent.classList.remove('expanded');
-      isExpanded = false;
-      toggleExpandBtn.textContent = 'Xem đầy đủ';
-      saveRow.style.display = 'none';
-      outBadge.className = 'out-badge';
-      outBadge.textContent = 'Đang chờ dữ liệu';
-      outTitle.textContent = 'Khung kết quả AI';
+    function syncStepUI(step, resetOutput = true) {
+      stepIndex = step;
+      if (step === 0) {
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === 'research'));
+        modeResearch.style.display = 'block';
+        modeAudio.style.display = 'none';
+        runSandboxBtn.textContent = 'Chạy AI ngay →';
+        continueStepBtn.textContent = 'Tiếp tục';
+        stepIndicator.textContent = 'Bước 1/3 · Nghiên cứu';
+      } else if (step === 1) {
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === 'audio'));
+        modeResearch.style.display = 'none';
+        modeAudio.style.display = 'block';
+        runSandboxBtn.textContent = 'Xử lý AI →';
+        continueStepBtn.textContent = 'Tiếp tục';
+        stepIndicator.textContent = 'Bước 2/3 · Ghi âm & Tải tệp';
+      } else {
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === 'audio'));
+        modeResearch.style.display = 'none';
+        modeAudio.style.display = 'block';
+        runSandboxBtn.textContent = 'Gửi email & Đồng bộ →';
+        continueStepBtn.textContent = 'Tiếp tục';
+        stepIndicator.textContent = 'Bước 3/3 · Gửi email & Đồng bộ';
+      }
+
+      if (resetOutput) {
+        idleVisual.style.display = 'grid';
+        outContent.style.display = 'none';
+        outContent.classList.remove('expanded');
+        isExpanded = false;
+        toggleExpandBtn.textContent = 'Xem đầy đủ';
+        saveRow.style.display = 'none';
+        outBadge.className = 'out-badge';
+        outBadge.textContent = 'Đang chờ dữ liệu';
+        outTitle.textContent = 'Khung kết quả AI';
+      }
     }
 
     function jumpSandbox(mode) {
-      switchSandboxMode(mode);
+      syncStepUI(mode === 'research' ? 0 : 1, true);
       document.getElementById('sandbox').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    tabs.forEach(tab => tab.addEventListener('click', () => switchSandboxMode(tab.dataset.mode)));
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        syncStepUI(tab.dataset.mode === 'research' ? 0 : 1, true);
+      });
+    });
 
     const recordBtn = document.getElementById('recordBtn');
     const audioStatus = document.getElementById('audioStatus');
@@ -1475,7 +1507,7 @@
       isRecording = !isRecording;
       recordBtn.classList.toggle('recording', isRecording);
       recordBtn.textContent = isRecording ? '■ Dừng ghi' : '● Ghi âm';
-      audioStatus.textContent = isRecording ? 'Đang ghi âm trực tiếp...' : 'Đã dừng ghi âm — sẵn sàng tạo biên bản.';
+      audioStatus.textContent = isRecording ? 'Đang ghi âm trực tiếp...' : 'Đã dừng ghi âm — bấm Xử lý AI để tạo biên bản.';
     });
 
     audioFile.addEventListener('change', (e) => {
@@ -1491,72 +1523,98 @@
       toggleExpandBtn.textContent = isExpanded ? 'Thu gọn' : 'Xem đầy đủ';
     });
 
-    function renderStepResult(step) {
+    runSandboxBtn.addEventListener('click', () => {
       const company = document.getElementById('companyInput').value.trim() || 'Khách hàng mục tiêu';
       const label = selectedFileName || 'Bản ghi âm trực tiếp';
-      idleVisual.style.display = 'none';
-      outContent.style.display = 'grid';
-      saveRow.style.display = 'flex';
-      outBadge.className = 'out-badge ready';
 
-      if (step === 0) {
-        outTitle.textContent = 'Bước 1 · Thẻ bán hàng & Mở lời';
-        outBadge.textContent = 'Trước cuộc gặp';
-        outContent.innerHTML = `
-          <div class="out-card">
-            <div class="out-card-top">
-              <strong>Gợi ý mở lời cho ${company}</strong>
-              <span class="cite-chip">Nguồn: Trang web</span>
-            </div>
-            Tập trung vào chuẩn hóa ghi chú sau gặp trực tiếp để giảm trễ chăm sóc khách.
-          </div>
-          <div class="out-card">
-            <div class="out-card-top">
-              <strong>Câu hỏi khai thác</strong>
-              <span class="cite-chip">Hồ sơ ngành</span>
-            </div>
-            “Hiện tại nhóm bên mình mất bao lâu để gửi lại tóm tắt & đầu việc sau mỗi buổi gặp?”
-          </div>`;
-      } else if (step === 1) {
-        switchSandboxMode('audio');
+      if (stepIndex === 2) {
+        openModal('Đăng nhập bằng Google hoặc LinkedIn để gửi email theo dõi và đồng bộ CRM.');
+        return;
+      }
+
+      outBadge.className = 'out-badge';
+      outBadge.textContent = 'Đang phân tích...';
+      idleVisual.style.display = 'grid';
+      outContent.style.display = 'none';
+      saveRow.style.display = 'none';
+
+      setTimeout(() => {
         idleVisual.style.display = 'none';
         outContent.style.display = 'grid';
         saveRow.style.display = 'flex';
         outBadge.className = 'out-badge ready';
-        outTitle.textContent = 'Bước 2 · Mốc ghi nhận trực tiếp';
-        outBadge.textContent = 'Trong cuộc gặp';
-        outContent.innerHTML = `
-          <div class="out-card">
-            <div class="out-card-top">
-              <strong>Phiên ghi nhận (${label})</strong>
-              <span class="cite-chip">09:40</span>
-            </div>
-            Khách quan tâm gói Đội nhóm, hẹn gửi báo giá trước thứ Năm.
-          </div>`;
-      } else {
-        outTitle.textContent = 'Bước 3 · Biên bản & Đồng bộ CRM';
-        outBadge.textContent = 'Sau cuộc gặp';
-        outContent.innerHTML = `
-          <div class="out-card">
-            <div class="out-card-top">
-              <strong>Đầu việc & Thư theo dõi</strong>
-              <span class="cite-chip">HubSpot</span>
-            </div>
-            ✓ Đã cập nhật cơ hội bán hàng · Bản nháp thư gửi ${company} đã sẵn sàng.
-          </div>`;
-      }
-    }
 
-    document.getElementById('runSandboxBtn').addEventListener('click', () => {
-      outBadge.className = 'out-badge';
-      outBadge.textContent = 'Đang phân tích...';
-      stepIndex = currentMode === 'research' ? 0 : 1;
-      setTimeout(() => renderStepResult(stepIndex), 450);
+        if (stepIndex === 0) {
+          outTitle.textContent = 'Bản nghiên cứu đầy đủ · ' + company;
+          outBadge.textContent = 'Hoàn tất Bước 1';
+          outContent.innerHTML = `
+            <div class="out-card">
+              <div class="out-card-top">
+                <strong>Tổng quan hồ sơ & đối thủ</strong>
+                <span class="cite-chip">Nguồn: Tên miền</span>
+              </div>
+              ${company} đang mở rộng quy mô gặp khách trực tiếp; đối thủ cùng phân khúc tập trung vào CRM thủ công, thiếu luồng nối từ nghiên cứu sang biên bản.
+            </div>
+            <div class="out-card">
+              <div class="out-card-top">
+                <strong>Điểm đau & câu hỏi khai thác</strong>
+                <span class="cite-chip">Ngữ cảnh ngành</span>
+              </div>
+              “Sau mỗi buổi gặp khách, nhóm mất bao lâu để tổng hợp biên bản và giao việc trên CRM?”
+            </div>
+            <div class="out-card">
+              <div class="out-card-top">
+                <strong>Góc tiếp cận & xử lý phản đối</strong>
+                <span class="cite-chip">Kịch bản chốt</span>
+              </div>
+              Nhấn mạnh việc không chèn trợ lý ảo vào cuộc họp, dữ liệu chảy liền mạch từ trước → trong → sau buổi gặp.
+            </div>`;
+        } else {
+          outTitle.textContent = 'Biên bản & Đầu việc · ' + label;
+          outBadge.textContent = 'Hoàn tất Bước 2';
+          outContent.innerHTML = `
+            <div class="out-card">
+              <div class="out-card-top">
+                <strong>Biên bản cuộc gặp</strong>
+                <span class="cite-chip">Trích từ âm thanh</span>
+              </div>
+              Khách hàng ${company} quan tâm gói Đội nhóm, ưu tiên rút ngắn thời gian gửi biên bản sau gặp trực tiếp.
+            </div>
+            <div class="out-card">
+              <div class="out-card-top">
+                <strong>Đầu việc (Task) tự động</strong>
+                <span class="cite-chip">2 đầu việc</span>
+              </div>
+              • Gửi báo giá chi tiết cho ${company} trước 17h thứ Năm.<br>
+              • Chốt lịch demo ngắn cho quản lý khu vực.
+            </div>`;
+        }
+      }, 500);
     });
 
-    document.getElementById('continueStepBtn').addEventListener('click', () => {
-      stepIndex = (stepIndex + 1) % 3;
-      renderStepResult(stepIndex);
+    continueStepBtn.addEventListener('click', () => {
+      if (stepIndex === 0) {
+        syncStepUI(1, true);
+      } else if (stepIndex === 1) {
+        syncStepUI(2, false);
+        outTitle.textContent = 'Sẵn sàng gửi email & đồng bộ CRM';
+        outBadge.className = 'out-badge ready';
+        outBadge.textContent = 'Bước 3/3';
+        idleVisual.style.display = 'none';
+        outContent.style.display = 'grid';
+        saveRow.style.display = 'flex';
+        outContent.innerHTML = `
+          <div class="out-card">
+            <div class="out-card-top">
+              <strong>Thư theo dõi & đồng bộ</strong>
+              <span class="cite-chip">HubSpot · Email</span>
+            </div>
+            Đã chuẩn bị thư tóm tắt cuộc gặp và 2 đầu việc. Đăng nhập để gửi email và đồng bộ trực tiếp.
+          </div>`;
+        openModal('Đăng nhập bằng Google hoặc LinkedIn để gửi email theo dõi và đồng bộ CRM.');
+      } else {
+        openModal('Đăng nhập bằng Google hoặc LinkedIn để tiếp tục gửi email và đồng bộ.');
+      }
     });
 
     const modal = document.getElementById('authModal');

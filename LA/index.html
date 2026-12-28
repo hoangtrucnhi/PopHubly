@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PopMinutes — Sales Meeting Intelligence</title>
+  <title>PopMinutes — Trợ lý AI trọn chu trình cho Sales gặp khách trực tiếp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,6 @@
       --line-dark: #CBD5E1;
       --soft: #F8FAFC;
       --accent: #2563EB;
-      --accent-soft: #EEF6FF;
       --card-blue: #EEF6FF;
       --card-peach: #FFF2EB;
       --card-mint: #EEFBF3;
@@ -137,26 +136,6 @@
       transition: background 0.14s ease, transform 0.14s ease;
     }
     .btn-primary:hover { background: #1E293B; transform: translateY(-1px); }
-    .btn-primary.lg { height: 42px; padding: 0 22px; font-size: 14px; }
-
-    .btn-accent {
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      color: #FFFFFF;
-      height: 42px;
-      padding: 0 22px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.14s ease, transform 0.14s ease;
-    }
-    .btn-accent:hover { background: #1D4ED8; transform: translateY(-1px); }
 
     .btn-next-soft {
       border: 1px solid var(--line-dark);
@@ -176,159 +155,9 @@
     }
     .btn-next-soft:hover { background: #E2E8F0; border-color: #94A3B8; color: #0F172A; }
 
-    /* ===== SECTION 1: MÀN MỞ ĐẦU (FULL-SCREEN EDITORIAL LINE ART) ===== */
-    .intro-section {
-      min-height: calc(100vh - 78px);
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      padding: 40px 0 48px;
-      position: relative;
-      background: var(--bg);
-    }
-    .intro-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .intro-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--subtle);
-      margin-bottom: 14px;
-    }
-    .intro-kicker .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .intro-copy h1 {
-      font-size: clamp(32px, 4.4vw, 56px);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-    .intro-copy p.intro-sub {
-      font-size: clamp(15.5px, 1.8vw, 18.5px);
-      color: var(--muted);
-      max-width: 440px;
-      margin-bottom: 28px;
-    }
-    .intro-ctas {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-    .intro-stages {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--subtle);
-    }
-    .stage-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #FFFFFF;
-      color: #475569;
-    }
-
-    /* Khung sân khấu nét vẽ SVG liên tục (Pure CSS, không thể trắng trang) */
-    .art-frame {
-      background: #FFFFFF;
-      border: 1px solid var(--line-dark);
-      border-radius: 24px;
-      padding: 20px;
-      position: relative;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.03);
-    }
-    .art-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--subtle);
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 10px;
-    }
-    .art-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Hiệu ứng vẽ nét liên tục 5 chặng bằng Pure CSS */
-    .line-draw {
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 900;
-      stroke-dashoffset: 900;
-      animation: drawLoop 9s ease-in-out infinite;
-    }
-    .line-main {
-      stroke: #0F172A;
-      stroke-width: 2.1;
-    }
-    .line-accent {
-      stroke: #2563EB;
-      stroke-width: 2.1;
-    }
-    .line-soft {
-      stroke: #94A3B8;
-      stroke-width: 1.5;
-    }
-    .delay-1 { animation-delay: 0s; }
-    .delay-2 { animation-delay: 0.9s; }
-    .delay-3 { animation-delay: 1.8s; }
-    .delay-4 { animation-delay: 2.6s; }
-    .delay-5 { animation-delay: 3.4s; }
-
-    @keyframes drawLoop {
-      0%   { stroke-dashoffset: 900; opacity: 0.15; }
-      18%  { stroke-dashoffset: 0;   opacity: 1; }
-      78%  { stroke-dashoffset: 0;   opacity: 1; }
-      94%  { stroke-dashoffset: -900; opacity: 0.15; }
-      100% { stroke-dashoffset: 900; opacity: 0.15; }
-    }
-
-    .dot-pulse {
-      animation: pulseDot 2.8s ease-in-out infinite;
-      transform-origin: center;
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 0.55; r: 4.5; }
-      50% { opacity: 1; r: 6.5; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .line-draw {
-        stroke-dashoffset: 0;
-        opacity: 1;
-        animation: none;
-      }
-      .dot-pulse { animation: none; }
-    }
-
-    /* ===== SECTION 2: HERO CHÍNH & SANDBOX ===== */
+    /* ===== HERO (PHONG CÁCH WORKFLOWS KIỂU CLAY) ===== */
     .hero-stage {
-      padding: 64px 0 56px;
+      padding: 52px 0 52px;
       border-bottom: 1px solid var(--line);
       background: var(--bg);
     }
@@ -341,14 +170,14 @@
     .thread-context {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background: #FFFFFF;
       border: 1px solid var(--line);
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--subtle);
       margin-bottom: 14px;
     }
@@ -358,27 +187,57 @@
       border-radius: 50%;
       background: var(--accent);
     }
-    .hero h2 {
-      font-size: clamp(28px, 4vw, 48px);
-      line-height: 1.14;
+    .hero h1 {
+      font-size: clamp(30px, 4.5vw, 54px);
+      line-height: 1.13;
       letter-spacing: -0.03em;
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto 12px;
       font-weight: 800;
       color: var(--ink);
     }
     .hero p.sub {
       color: var(--muted);
-      font-size: clamp(15px, 1.8vw, 17px);
-      max-width: 580px;
-      margin: 0 auto 18px;
+      font-size: clamp(15px, 1.8vw, 17.5px);
+      max-width: 600px;
+      margin: 0 auto 20px;
     }
+
+    /* Thanh luồng nối kiểu Clay Workflows */
+    .workflow-strip {
+      width: min(860px, 100%);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .wf-node {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .wf-node:hover { border-color: var(--line-dark); background: #F8FAFC; }
+    .wf-node.active { border-color: var(--ink); background: #FFFFFF; }
+    .wf-node small { display: block; font-size: 10.5px; font-weight: 700; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.04em; }
+    .wf-node strong { font-size: 13px; color: var(--ink); }
+    .wf-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line-dark); flex-shrink: 0; }
+    .wf-node.active .wf-dot { background: var(--accent); }
+
     .hero-thread {
       width: 1px;
-      height: 30px;
+      height: 26px;
       background: var(--line-dark);
       position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .hero-thread::after {
       content: '';
@@ -1004,8 +863,8 @@
       header { height: 52px; padding: 0 10px 0 14px; }
       .logo { font-size: 15px; }
       .btn-ghost, .btn-primary { height: 32px; padding: 0 12px; font-size: 12px; }
-      .intro-section { min-height: auto; padding: 32px 0 40px; }
-      .intro-grid, .sandbox-body, .clay-card, .price-grid, .tools-grid, .shot-grid-2 { grid-template-columns: 1fr; }
+      .hero-stage { padding: 34px 0 36px; }
+      .workflow-strip, .sandbox-body, .clay-card, .price-grid, .tools-grid, .shot-grid-2 { grid-template-columns: 1fr; }
       .clay-card { position: static; min-height: auto; padding: 20px; gap: 18px; }
       .step-spacer { display: none; }
       .sandbox-actions { flex-direction: column; align-items: stretch; }
@@ -1020,7 +879,7 @@
   <!-- THANH MENU -->
   <div class="header-wrap">
     <header>
-      <a href="#intro" class="logo">
+      <a href="#" class="logo">
         <svg class="logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M56 26 C81 26 98 41 98 61 C98 81 82 95 60 95 C53 95 48 93 45 90" stroke="#0F172A" stroke-width="5.2" stroke-linecap="round"/>
           <path d="M34 94 V47 C34 33 43 26 56 26" stroke="#0F172A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1030,7 +889,6 @@
         <span>PopMinutes</span>
       </a>
       <nav>
-        <a href="#sandbox">Dùng thử</a>
         <a href="#workflow">Giải pháp</a>
         <a href="#pricing">Bảng giá</a>
         <a href="#faq">Hỏi đáp</a>
@@ -1042,65 +900,28 @@
     </header>
   </div>
 
-  <!-- SECTION 1: FULL-SCREEN EDITORIAL INTRO -->
-  <section class="intro-section" id="intro">
-    <div class="container intro-grid">
-      <div class="intro-copy">
-        <div class="intro-kicker"><span class="dot"></span>PopMinutes · Sales Meeting Intelligence</div>
-        <h1>Every meeting moves business forward.</h1>
-        <p class="intro-sub">Một hành trình bán hàng. Không bỏ sót bước tiếp theo.</p>
-        <div class="intro-ctas">
-          <a href="#sandbox" class="btn-accent">Khám phá PopMinutes</a>
-          <a href="#workflow" class="btn-ghost" style="height:42px; padding:0 20px; font-size:14px;">Xem cách hoạt động</a>
-        </div>
-        <div class="intro-stages">
-          <span class="stage-pill">01 · Di chuyển</span>
-          <span class="stage-pill">02 · Gặp khách</span>
-          <span class="stage-pill">03 · Cuộc họp</span>
-          <span class="stage-pill">04 · Chốt việc</span>
-          <span class="stage-pill">05 · Khép vòng</span>
-        </div>
-      </div>
-
-      <div class="art-frame">
-        <div class="art-top">
-          <span>MINH HỌA LUỒNG GẶP MẶT · LIÊN TỤC</span>
-          <span>Live SVG Motion</span>
-        </div>
-        <!-- Continuous editorial line art (Pure CSS animation) -->
-        <svg class="art-svg" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa nét vẽ liên tục từ gặp khách, cuộc họp đến ghi chú và follow-up">
-          <!-- Ground / editorial spine connecting all stages -->
-          <path class="line-draw line-soft delay-1" d="M 32 308 C 120 308, 175 308, 250 308 C 340 308, 415 308, 500 308 C 565 308, 608 260, 608 190 C 608 92, 520 52, 340 52 C 160 52, 62 92, 62 190 C 62 252, 82 292, 128 308" />
-
-          <!-- Stage 1: Walking sales rep (soft editorial proportions) -->
-          <path class="line-draw line-main delay-1" d="M 96 142 C 96 126, 118 126, 118 142 C 118 156, 96 156, 96 142 M 108 158 C 102 174, 96 196, 94 224 C 92 246, 86 274, 78 304 M 108 172 C 120 184, 134 198, 148 206 M 106 176 C 96 194, 86 206, 76 218 M 100 226 C 112 244, 120 272, 124 304 M 148 206 L 166 206 L 166 230 L 140 230 L 140 206" />
-
-          <!-- Stage 2: Meeting / Greeting client -->
-          <path class="line-draw line-accent delay-2" d="M 166 206 C 204 202, 232 204, 256 200 C 266 198, 276 194, 286 198 M 252 142 C 252 126, 274 126, 274 142 C 274 156, 252 156, 252 142 M 263 158 C 270 176, 274 202, 272 228 C 270 256, 268 282, 264 304 M 264 228 C 252 252, 244 276, 238 304 M 268 174 C 282 184, 294 194, 304 198" />
-
-          <!-- Stage 3: Minimal meeting table & seated exchange -->
-          <path class="line-draw line-main delay-3" d="M 304 198 C 330 208, 356 208, 384 208 L 434 208 L 434 304 M 332 208 L 332 304 M 346 154 C 346 140, 366 140, 366 154 C 366 167, 346 167, 346 154 M 356 168 C 350 184, 346 198, 346 208 M 404 154 C 404 140, 424 140, 424 154 C 424 167, 404 167, 404 154 M 414 168 C 420 184, 424 198, 424 208" />
-
-          <!-- Stage 4: Flow to notes, task check, follow-up -->
-          <path class="line-draw line-accent delay-4" d="M 434 208 C 464 208, 476 168, 504 156 M 498 118 L 560 118 C 566 118, 570 122, 570 128 L 570 218 C 570 224, 566 228, 560 228 L 498 228 C 492 228, 488 224, 488 218 L 488 128 C 488 122, 492 118, 498 118 M 504 146 L 512 154 L 524 140 M 532 148 L 556 148 M 504 174 L 512 182 L 524 168 M 532 176 L 556 176 M 504 202 L 550 202" />
-
-          <!-- Stage 5: Follow-up send arrow looping back -->
-          <path class="line-draw line-main delay-5" d="M 550 202 C 578 202, 588 242, 568 264 C 550 284, 520 280, 496 276 M 504 268 L 492 276 L 502 286" />
-
-          <!-- Key focal dots -->
-          <circle class="dot-pulse" cx="272" cy="198" r="5" fill="#2563EB" />
-          <circle class="dot-pulse" cx="488" cy="158" r="4.5" fill="#0F172A" />
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: HERO HIỆN TẠI & SANDBOX -->
+  <!-- PHẦN ĐẦU TRANG (WORKFLOWS HERO) -->
   <div class="hero-stage">
     <section class="hero container" id="sandbox">
-      <div class="thread-context"><span class="thread-dot"></span>HERO · TRỢ LÝ THƯƠNG VỤ GẶP MẶT</div>
-      <h2>Một cuộc gặp. Không bỏ sót<br>bất kỳ bước tiếp theo nào.</h2>
-      <p class="sub">Nhập tên khách hàng hoặc ghi âm để AI lo phần còn lại từ nghiên cứu đến biên bản và CRM.</p>
+      <div class="thread-context"><span class="thread-dot"></span>WORKFLOWS · TRỢ LÝ THƯƠNG VỤ GẶP MẶT</div>
+      <h1>Trợ lý AI trọn chu trình<br>cho Sales gặp khách trực tiếp</h1>
+      <p class="sub">Một cuộc gặp. Không bỏ sót bất kỳ bước tiếp theo nào — từ hồ sơ khách hàng đến biên bản và CRM.</p>
+
+      <div class="workflow-strip" role="tablist" aria-label="Luồng xử lý thương vụ">
+        <button type="button" class="wf-node active" data-wf="0">
+          <div><small>01 · Trước gặp</small><strong>Nghiên cứu khách</strong></div>
+          <span class="wf-dot"></span>
+        </button>
+        <button type="button" class="wf-node" data-wf="1">
+          <div><small>02 · Trong gặp</small><strong>Ghi âm &amp; Tải tệp</strong></div>
+          <span class="wf-dot"></span>
+        </button>
+        <button type="button" class="wf-node" data-wf="2">
+          <div><small>03 · Sau gặp</small><strong>Email &amp; Đồng bộ CRM</strong></div>
+          <span class="wf-dot"></span>
+        </button>
+      </div>
+
       <div class="hero-thread"></div>
 
       <div class="sandbox">
@@ -1548,6 +1369,7 @@
     let selectedFileName = '';
     let isExpanded = false;
 
+    const wfNodes = document.querySelectorAll('.wf-node');
     const tabs = document.querySelectorAll('.s-tab');
     const modeResearch = document.getElementById('mode-research');
     const modeAudio = document.getElementById('mode-audio');
@@ -1563,6 +1385,8 @@
 
     function syncStepUI(step, resetOutput = true) {
       stepIndex = step;
+      wfNodes.forEach((n, i) => n.classList.toggle('active', i === step));
+
       if (step === 0) {
         tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === 'research'));
         modeResearch.style.display = 'block';
@@ -1595,6 +1419,31 @@
         outTitle.textContent = 'Khung kết quả AI';
       }
     }
+
+    wfNodes.forEach(node => {
+      node.addEventListener('click', () => {
+        const target = Number(node.dataset.wf);
+        if (target === 2) {
+          syncStepUI(2, false);
+          outTitle.textContent = 'Sẵn sàng gửi email & đồng bộ CRM';
+          outBadge.className = 'out-badge ready';
+          outBadge.textContent = 'Bước 3/3';
+          idleVisual.style.display = 'none';
+          outContent.style.display = 'grid';
+          saveRow.style.display = 'flex';
+          outContent.innerHTML = `
+            <div class="out-card">
+              <div class="out-card-top">
+                <strong>Thư theo dõi &amp; Đồng bộ CRM</strong>
+                <span class="cite-chip">HubSpot · Email</span>
+              </div>
+              Đã chuẩn bị sẵn dự thảo thư theo dõi và 2 đầu việc. Đăng nhập để gửi email và đồng bộ trực tiếp.
+            </div>`;
+        } else {
+          syncStepUI(target, true);
+        }
+      });
+    });
 
     function jumpSandbox(mode) {
       syncStepUI(mode === 'research' ? 0 : 1, true);
